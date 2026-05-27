@@ -1,0 +1,252 @@
+# API_CONTRACT.md
+
+## Backend Service (port 8000)
+
+---
+
+### 1. GET /health
+
+| Property | Value |
+|---|---|
+| Method | GET |
+| Path | `/health` |
+| Auth Required | No |
+
+**Request Body:** None
+
+**Response — 200 OK**
+
+| Field | Type |
+|---|---|
+| `status` | string |
+| `service` | string |
+
+```json
+{ "status": "ok", "service": "apiux-match-backend" }
+```
+
+---
+
+### 2. POST /recommendation
+
+| Property | Value |
+|---|---|
+| Method | POST |
+| Path | `/recommendation` |
+| Auth Required | No |
+
+**Request Body** (`RecommendationRequest`) — all fields required
+
+| Field | Type | Required |
+|---|---|---|
+| `rut` | string | Yes |
+| `monto` | float | Yes |
+| `proposito` | string | Yes |
+
+```json
+{
+  "rut": "12345678-9",
+  "monto": 5000000,
+  "proposito": "consumo"
+}
+```
+
+**Response — 200 OK** (`RecommendationResponse`)
+
+| Field | Type |
+|---|---|
+| `rut` | string |
+| `nombre_cliente` | string |
+| `solicitud_id` | string |
+| `recomendaciones` | List[ProductoRecomendado] |
+| `mensaje` | string |
+
+**`ProductoRecomendado` object:**
+
+| Field | Type |
+|---|---|
+| `producto` | Producto |
+| `probabilidad_aprobacion` | float |
+| `costo_total_estimado` | float |
+| `cuota_mensual_estimada` | float |
+| `explicacion` | string |
+
+**`Producto` object:**
+
+| Field | Type |
+|---|---|
+| `id` | string |
+| `nombre` | string |
+| `tipo` | string |
+| `tasa_interes` | float |
+| `monto_minimo` | float |
+| `monto_maximo` | float |
+| `plazo_minimo_meses` | int |
+| `plazo_maximo_meses` | int |
+| `requiere_sin_dicom` | boolean |
+| `score_minimo` | int |
+| `descripcion` | string |
+
+```json
+{
+  "rut": "12345678-9",
+  "nombre_cliente": "Juan Pérez",
+  "solicitud_id": "SOL-20240101-abc123",
+  "recomendaciones": [
+    {
+      "producto": { "id": "prod_001", "nombre": "Crédito Consumo Flex", "..." : "..." },
+      "probabilidad_aprobacion": 0.87,
+      "costo_total_estimado": 6200000,
+      "cuota_mensual_estimada": 172222,
+      "explicacion": "Tu score de 720 supera el mínimo requerido y no tienes DICOM."
+    }
+  ],
+  "mensaje": "Se encontraron 2 productos recomendados para tu perfil."
+}
+```
+
+**Response — 404 Not Found**
+
+```json
+{ "detail": "Cliente no encontrado" }
+```
+
+**Response — 422 Unprocessable Entity**
+
+Pydantic validation error (FastAPI default)
+
+**Response — 500 Internal Server Error**
+
+```json
+{ "detail": "Error interno del servidor" }
+```
+
+**Status Codes Summary**
+
+| Status Code | Condition |
+|---|---|
+| 200 | Success |
+| 404 | Cliente no encontrado |
+| 422 | Pydantic validation error |
+| 500 | Error interno del servidor |
+
+---
+
+### 3. GET /productos
+
+| Property | Value |
+|---|---|
+| Method | GET |
+| Path | `/productos` |
+| Auth Required | No |
+
+**Request Body:** None
+
+**Response — 200 OK** (`List[Producto]`)
+
+| Field | Type |
+|---|---|
+| `id` | string |
+| `nombre` | string |
+| `tipo` | string |
+| `tasa_interes` | float |
+| `monto_minimo` | float |
+| `monto_maximo` | float |
+| `plazo_minimo_meses` | int |
+| `plazo_maximo_meses` | int |
+| `requiere_sin_dicom` | boolean |
+| `score_minimo` | int |
+| `descripcion` | string |
+
+```json
+[{ "id": "prod_001", "nombre": "Crédito Consumo Flex", "...": "..." }]
+```
+
+---
+
+## Mock Services (internal — not exposed publicly)
+
+---
+
+### 4. GET /clientes/{rut}
+
+| Property | Value |
+|---|---|
+| Method | GET |
+| Path | `/clientes/{rut}` |
+| Auth Required | No |
+
+**Path Parameters**
+
+| Parameter | Type | Required |
+|---|---|---|
+| `rut` | string | Yes |
+
+**Request Body:** None
+
+**Response — 200 OK** (`ClienteData`)
+
+| Field | Type |
+|---|---|
+| `rut` | string |
+| `nombre` | string |
+| `score` | int |
+| `dicom` | boolean |
+| `ingreso_mensual` | float |
+| `edad` | int |
+
+---
+
+### 5. GET /evaluacion/{rut}
+
+| Property | Value |
+|---|---|
+| Method | GET |
+| Path | `/evaluacion/{rut}` |
+| Auth Required | No |
+
+**Path Parameters**
+
+| Parameter | Type | Required |
+|---|---|---|
+| `rut` | string | Yes |
+
+**Request Body:** None
+
+**Response — 200 OK** (`EvaluacionData`)
+
+| Field | Type |
+|---|---|
+| `rut` | string |
+| `nivel_riesgo` | string |
+| `deuda_total` | float |
+| `capacidad_pago` | float |
+
+---
+
+### 6. POST /solicitudes
+
+| Property | Value |
+|---|---|
+| Method | POST |
+| Path | `/solicitudes` |
+| Auth Required | No |
+
+**Request Body** (`SolicitudPayload`) — all fields required
+
+| Field | Type | Required |
+|---|---|---|
+| `rut` | string | Yes |
+| `monto` | float | Yes |
+| `proposito` | string | Yes |
+| `productos_recomendados` | List[string] | Yes |
+| `score` | int | Yes |
+| `nivel_riesgo` | string | Yes |
+
+**Response — 201 Created** (`SolicitudConfirmacion`)
+
+| Field | Type |
+|---|---|
+| `solicitud_id` | string |
+| `estado` | string |
+| `timestamp` | string |

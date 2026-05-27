@@ -1,0 +1,223 @@
+{
+  "project_id": "309daeec-3681-4cc0-bd1a-b6e92a4c6004",
+  "project_name": "Apiux Match",
+  "goal": "Implementar el proyecto: Apiux Match\n\nVisión: Apiux Bank, con 2.5 millones de clientes, enfrenta una alta tasa de solicitudes crediticias inadecuadas y rechazos frustrantes debido a la falta de orientación personalizada. La especificación funcional describe Apiux Match, un motor de recomendación que",
+  "last_updated": "2026-05-27T16:59:32.553407Z",
+  "total_items": 9,
+  "completed_count": 9,
+  "status": "completed",
+  "current_item_index": 9,
+  "spec_file": "SPEC.md",
+  "plan_file": "DEVELOPMENT_PLAN.md",
+  "contract_manifest_available": true,
+  "all_files_created": [
+    "backend/app/models.py",
+    "backend/app/config.py",
+    "backend/app/main.py",
+    "backend/requirements.txt",
+    "backend/tests/test_config.py",
+    "backend/tests/test_models.py",
+    "backend/app/services/firestore_service.py",
+    "backend/app/services/cliente_service.py",
+    "backend/app/services/evaluacion_service.py",
+    "backend/app/services/solicitud_service.py",
+    "backend/app/services/matching_engine.py",
+    "backend/seed_firestore.py",
+    "backend/app/seed_firestore.py",
+    "backend/tests/services/test_cliente_service.py",
+    "backend/tests/services/test_firestore_service.py",
+    "backend/tests/services/test_matching_engine.py",
+    "backend/tests/test_seed_firestore.py",
+    "backend/app/routers/recommendation.py",
+    "backend/app/routers/productos.py",
+    "backend/tests/test_productos.py",
+    "backend/tests/test_recommendation.py",
+    "mock-services/app/main.py",
+    "mock-services/app/clientes.py",
+    "mock-services/app/evaluacion.py",
+    "mock-services/app/solicitudes.py",
+    "mock-services/requirements.txt",
+    "frontend/index.html",
+    "frontend/package.json",
+    "frontend/src/App.jsx",
+    "frontend/src/api/recommendationApi.js",
+    "frontend/src/hooks/useRecommendation.js",
+    "frontend/src/index.css",
+    "frontend/src/main.jsx",
+    "frontend/src/pages/RecommendationPage.css",
+    "frontend/src/pages/RecommendationPage.jsx",
+    "frontend/src/types/index.js",
+    "frontend/vite.config.js",
+    "mock-services/Dockerfile",
+    "frontend/src/components/QuestionnaireForm.jsx",
+    "frontend/src/components/RecommendationCard.jsx",
+    "frontend/src/components/RecommendationList.jsx",
+    "frontend/src/components/LoadingSpinner.jsx",
+    "frontend/src/components/ErrorMessage.jsx",
+    "frontend/src/components/ErrorMessage.css",
+    "frontend/src/components/LoadingSpinner.css",
+    "frontend/src/components/QuestionnaireForm.css",
+    "frontend/src/components/RecommendationCard.css",
+    "frontend/src/components/RecommendationList.css",
+    "docker-compose.yml",
+    "frontend/nginx.conf",
+    "run.sh",
+    "README.md",
+    ".gitignore",
+    "backend/app/routers/__init__.py",
+    "backend/app/services/__init__.py"
+  ],
+  "items": [
+    {
+      "item_number": 1,
+      "title": "Foundation — Pydantic Models, Config, and Backend Entry Point",
+      "wave": 1,
+      "files_created": [
+        "backend/app/models.py",
+        "backend/app/config.py",
+        "backend/app/main.py",
+        "backend/requirements.txt",
+        "backend/tests/test_config.py",
+        "backend/tests/test_models.py"
+      ],
+      "completed_at": "2026-05-27T16:39:18.297323Z"
+    },
+    {
+      "item_number": 2,
+      "title": "Backend Services — Firestore Catalog + Mock Integrations + Matching Engine",
+      "wave": 2,
+      "files_created": [
+        "backend/app/services/firestore_service.py",
+        "backend/app/services/cliente_service.py",
+        "backend/app/services/evaluacion_service.py",
+        "backend/app/services/solicitud_service.py",
+        "backend/app/services/matching_engine.py",
+        "backend/seed_firestore.py",
+        "backend/app/seed_firestore.py",
+        "backend/tests/services/test_cliente_service.py",
+        "backend/tests/services/test_firestore_service.py",
+        "backend/tests/services/test_matching_engine.py",
+        "backend/tests/test_seed_firestore.py"
+      ],
+      "completed_at": "2026-05-27T16:43:56.296312Z"
+    },
+    {
+      "item_number": 3,
+      "title": "Backend Routers — POST /recommendation and GET /productos",
+      "wave": 3,
+      "files_created": [
+        "backend/app/routers/recommendation.py",
+        "backend/app/routers/productos.py",
+        "backend/tests/test_productos.py",
+        "backend/tests/test_recommendation.py"
+      ],
+      "completed_at": "2026-05-27T16:45:09.710789Z"
+    },
+    {
+      "item_number": 4,
+      "title": "Mock Services — Legacy System Simulators (GET /clientes, GET /evaluacion, POST /solicitudes)",
+      "wave": 2,
+      "files_created": [
+        "mock-services/app/main.py",
+        "mock-services/app/clientes.py",
+        "mock-services/app/evaluacion.py",
+        "mock-services/app/solicitudes.py",
+        "mock-services/requirements.txt",
+        "frontend/index.html",
+        "frontend/package.json",
+        "frontend/src/App.jsx",
+        "frontend/src/api/recommendationApi.js",
+        "frontend/src/hooks/useRecommendation.js",
+        "frontend/src/index.css",
+        "frontend/src/main.jsx",
+        "frontend/src/pages/RecommendationPage.css",
+        "frontend/src/pages/RecommendationPage.jsx",
+        "frontend/src/types/index.js",
+        "frontend/vite.config.js",
+        "mock-services/Dockerfile"
+      ],
+      "completed_at": "2026-05-27T16:49:03.071416Z"
+    },
+    {
+      "item_number": 5,
+      "title": "Frontend Core — API Client, Hook, Types, and App Entry Point",
+      "wave": 2,
+      "files_created": [
+        "frontend/src/types/index.js",
+        "frontend/src/api/recommendationApi.js",
+        "frontend/src/hooks/useRecommendation.js",
+        "frontend/src/main.jsx",
+        "frontend/src/App.jsx",
+        "frontend/package.json",
+        "frontend/vite.config.js",
+        "frontend/index.html",
+        "frontend/src/index.css",
+        "frontend/src/pages/RecommendationPage.css",
+        "frontend/src/pages/RecommendationPage.jsx",
+        "mock-services/Dockerfile",
+        "mock-services/app/clientes.py",
+        "mock-services/app/evaluacion.py",
+        "mock-services/app/main.py",
+        "mock-services/app/solicitudes.py",
+        "mock-services/requirements.txt"
+      ],
+      "completed_at": "2026-05-27T16:49:03.071416Z"
+    },
+    {
+      "item_number": 6,
+      "title": "Frontend UI — Components and RecommendationPage",
+      "wave": 3,
+      "files_created": [
+        "frontend/src/components/QuestionnaireForm.jsx",
+        "frontend/src/components/RecommendationCard.jsx",
+        "frontend/src/components/RecommendationList.jsx",
+        "frontend/src/components/LoadingSpinner.jsx",
+        "frontend/src/components/ErrorMessage.jsx",
+        "frontend/src/pages/RecommendationPage.jsx",
+        "frontend/src/components/ErrorMessage.css",
+        "frontend/src/components/LoadingSpinner.css",
+        "frontend/src/components/QuestionnaireForm.css",
+        "frontend/src/components/RecommendationCard.css",
+        "frontend/src/components/RecommendationList.css"
+      ],
+      "completed_at": "2026-05-27T16:55:53.099779Z"
+    },
+    {
+      "item_number": 7,
+      "title": "Infrastructure & Deployment — Docker Compose, run.sh, nginx, README",
+      "wave": 4,
+      "files_created": [
+        "docker-compose.yml",
+        "frontend/nginx.conf",
+        "run.sh",
+        "README.md",
+        ".gitignore"
+      ],
+      "completed_at": "2026-05-27T16:57:46.143907Z"
+    },
+    {
+      "item_number": 8,
+      "title": "Recovery Attempt 1/2: Fix Missing/Defective Files",
+      "wave": 1,
+      "files_created": [
+        "backend/app/routers/__init__.py",
+        "backend/app/services/__init__.py",
+        "mock-services/app/solicitudes.py",
+        "mock-services/app/clientes.py",
+        "mock-services/app/evaluacion.py"
+      ],
+      "completed_at": "2026-05-27T16:58:37.014697Z"
+    },
+    {
+      "item_number": 9,
+      "title": "Recovery Attempt 2/2: Fix Missing/Defective Files",
+      "wave": 1,
+      "files_created": [
+        "mock-services/app/solicitudes.py",
+        "mock-services/app/clientes.py",
+        "mock-services/app/evaluacion.py"
+      ],
+      "completed_at": "2026-05-27T16:59:32.553407Z"
+    }
+  ]
+}

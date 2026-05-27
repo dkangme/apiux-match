@@ -1,0 +1,170 @@
+/* RecommendationCard styles */
+
+.recommendation-card {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  position: relative;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  flex: 1 1 300px;
+  max-width: 380px;
+  box-sizing: border-box;
+}
+
+.recommendation-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+.recommendation-card--top-pick {
+  border-color: #0066cc;
+  border-width: 2px;
+}
+
+.recommendation-card__badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0066cc;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+.recommendation-card__header {
+  margin-bottom: 1.25rem;
+  padding-top: 0.5rem;
+}
+
+.recommendation-card__title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.recommendation-card__nombre {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0;
+  line-height: 1.3;
+  flex: 1;
+}
+
+.recommendation-card__probability {
+  font-size: 1.25rem;
+  font-weight: 800;
+  border-radius: 8px;
+  padding: 0.25rem 0.5rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.recommendation-card__probability--high {
+  color: #1a7a4a;
+  background-color: #d4edda;
+}
+
+.recommendation-card__probability--medium {
+  color: #856404;
+  background-color: #fff3cd;
+}
+
+.recommendation-card__probability--low {
+  color: #721c24;
+  background-color: #f8d7da;
+}
+
+.recommendation-card__tipo {
+  font-size: 0.8rem;
+  color: #666;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.recommendation-card__financials {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.recommendation-card__financial-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.recommendation-card__financial-label {
+  font-size: 0.85rem;
+  color: #555;
+  font-weight: 500;
+}
+
+.recommendation-card__financial-value {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  text-align: right;
+}
+
+.recommendation-card__financial-value--primary {
+  font-size: 1.1rem;
+  color: #0066cc;
+}
+
+.recommendation-card__explicacion {
+  background-color: #e8f4fd;
+  border-left: 4px solid #0066cc;
+  border-radius: 0 8px 8px 0;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.recommendation-card__explicacion-text {
+  font-size: 0.875rem;
+  color: #1a3a5c;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.recommendation-card__footer {
+  border-top: 1px solid #e0e0e0;
+  padding-top: 0.75rem;
+}
+
+.recommendation-card__descripcion {
+  font-size: 0.8rem;
+  color: #777;
+  margin: 0;
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .recommendation-card {
+    max-width: 100%;
+  }
+
+  .recommendation-card__title-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .recommendation-card__probability {
+    font-size: 1rem;
+  }
+}
